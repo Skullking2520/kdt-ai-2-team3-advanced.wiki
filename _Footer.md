@@ -4,7 +4,7 @@
 - **담당자**: 홍길동 (dev-hong@example.com)
 
 ### 🔗 Useful Links
-- [공식 홈페이지](https://example.com) | [슬랙 채널](https://slack.com...) | [이슈 리포트](https://github.com)
+- [공식 홈페이지](https://example.com) | [디스코드 채널](https://discord.com/channels/1494520905735606334/1494520906180067531) | [이슈 리포트](https://github.com/openLeeWorld/kdt-ai-2-team4/issues)
 
 ---
 © 2024 **Project-Team-Name**. All rights reserved. Licensed under the [MIT License](LICENSE).

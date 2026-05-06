@@ -577,6 +577,7 @@ conda activate team-ai
 source .venv/bin/activate
 
 # 3. 최신 코드 받기 및 의존성 동기화
+git config --global pull.rebase false # 최초 1번 merge vs rebase 세팅 선택하세요.
 git pull origin main
 uv sync
 ```

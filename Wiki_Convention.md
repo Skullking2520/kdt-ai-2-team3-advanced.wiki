@@ -1,6 +1,6 @@
 ## 🎨 코딩 컨벤션 (Python/uv)
 
-### 🖥️ 백엔드 (Python / uv)
+### 🖥️ Python / uv
 
 
 | 항목 | 규칙 | 비고 |

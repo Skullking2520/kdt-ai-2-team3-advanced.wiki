@@ -18,3 +18,6 @@
 ### 4. 📚 기타
 * [자주 묻는 질문(FAQ)](Wiki_FAQ)
 * [트러블슈팅 로그](Wiki_Troubleshooting)
+
+### 5. 발표 준비
+* [팀원이름: 발표 자료 및 발표 대본](Presentation)

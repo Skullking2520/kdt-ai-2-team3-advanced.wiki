@@ -47,7 +47,7 @@ graph LR
     subgraph Inference_Layer [Model Serving Layer]
         HF[Hugging Face Endpoints / TGI]
         Engine[Inference Engine: vLLM or Triton]
-        Model[KcELECTRA / Physical AI Model]
+        Model[KcELECTRA / Decoder AI Model(수정바람)]
     end
 
     %% Flow
@@ -62,4 +62,8 @@ graph LR
 
 # 심화프로젝트 중간
 
+RAG + LLM 성능 비교 및 대규모 전처리 파이프라인
+
 # 심화프로젝트 최종
+
+대규모 통합 파이프라인 구축

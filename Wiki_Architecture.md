@@ -4,7 +4,7 @@
 graph TD
     subgraph Client_Side [User Interface]
         UI[Streamlit Web Page]
-        Input[Text Input / File Upload]
+        Input[Smishing Candidate Text Input]
     end
 
     subgraph Local_Server [Local Environment]

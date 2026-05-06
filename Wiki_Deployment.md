@@ -6,7 +6,8 @@
 
 # 기본프로젝트 최종
 
-NCP 배포 환경 시연: nginx + react + fastapi + docker 컨테이너(필요 시?) + hugging face endpoint 모델 추론(초안)
+NCP 배포 환경 시연: nginx(rate limiting용, 보안) + react(FE) + fastapi(BE) + docker 컨테이너(필요 시?) + hugging face endpoint 모델 추론 또는 tgi, vllm 등 추론 엔진 활용(초안)
++ LangSmith나 Arize Phoenix 같은 LLM/ML Observability 도구를 통합(선택), 예상 비용 산정하기
 
 # 심화프로젝트 중간
 

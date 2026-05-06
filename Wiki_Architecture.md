@@ -47,7 +47,7 @@ graph LR
     subgraph Inference_Layer [Model Serving Layer]
         HF[Hugging Face Endpoints / TGI]
         Engine[Inference Engine: vLLM or Triton]
-        Model[KcELECTRA / Decoder AI Model(수정바람)]
+        Model[KcELECTRA / Decoder AI Model]
     end
 
     %% Flow

@@ -43,3 +43,5 @@
   - 코드 검사: `uv run ruff check .`
   - 자동 교정: `uv run ruff format .`
 - **의존성 추가**: `uv add [package_name]`
+
+참고로 js/ts 컨벤션은 다음 링크를 참고하세요. (https://github.com/boostcampwm2025/web25-ittda/wiki/%ED%8C%80-%EC%BB%A8%EB%B2%A4%EC%85%98)

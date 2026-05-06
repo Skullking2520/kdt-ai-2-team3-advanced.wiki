@@ -31,6 +31,35 @@ graph TD
 
 # 기본프로젝트 최종
 
+```mermaid
+graph LR
+    subgraph Frontend_Layer [Presentation Layer]
+        React[React + TailwindCSS]
+        State[State Management: TanStack Query]
+    end
+
+    subgraph Backend_Layer [Application Layer]
+        FastAPI[FastAPI Server]
+        Auth[JWT / OAuth2 Auth]
+        DB[(PostgreSQL / Redis)]
+    end
+
+    subgraph Inference_Layer [Model Serving Layer]
+        HF[Hugging Face Endpoints / TGI]
+        Engine[Inference Engine: vLLM or Triton]
+        Model[KcELECTRA / Physical AI Model]
+    end
+
+    %% Flow
+    React -->|Async API Request| FastAPI
+    FastAPI -->|Validate & Store| DB
+    FastAPI -->|REST/gRPC Inference| HF
+    HF --> Engine
+    Engine --> Model
+    Model -->|Logits/Results| FastAPI
+    FastAPI -->|JSON Response| React
+```
+
 # 심화프로젝트 중간
 
 # 심화프로젝트 최종

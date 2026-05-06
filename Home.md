@@ -10,6 +10,8 @@
 * [시스템 구조도](Wiki_Architecture)
 * [데이터베이스 ERD](Wiki_Database)
 * [API 명세서](Wiki_API)
+* [ADR](Wiki_ADR)
+
 
 ### 3. 🛠️ 개발 가이드
 * [코딩 컨벤션](Wiki_Convention)

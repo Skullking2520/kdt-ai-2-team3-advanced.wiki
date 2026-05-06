@@ -566,37 +566,7 @@ git push -u origin main
 
 ---
 
-## 8. 프로젝트 디렉터리 구조
-
-```
-team-ai-project/
-├── .env                     # ❌ Git 제외 — 실제 API Key 등
-├── .env.example             # ✅ Git 포함 — 키 목록만 (값 없음)
-├── .gitignore
-├── .pre-commit-config.yaml
-├── .venv/                   # ❌ Git 제외 — uv 가상환경
-├── environment.yml          # ✅ Git 포함 — Conda 환경 정의
-├── pyproject.toml           # ✅ Git 포함 — 패키지 및 도구 설정
-├── uv.lock                  # ✅ Git 포함 — 정확한 버전 잠금
-├── README.md
-├── configs/                 # 모델·학습 설정 파일 (YAML/JSON)
-│   └── train_config.yaml
-├── notebooks/               # 탐색적 분석용 Jupyter 노트북
-│   └── eda.ipynb
-├── src/                     # 메인 소스 코드
-│   ├── __init__.py
-│   ├── config.py            # 환경변수 로드
-│   ├── data/
-│   ├── models/
-│   └── utils/
-└── tests/                   # pytest 테스트
-    ├── __init__.py
-    └── test_example.py
-```
-
----
-
-## 9. 일상적인 개발 워크플로
+## 8. 일상적인 개발 워크플로
 
 ### 작업 시작
 
@@ -638,7 +608,7 @@ git commit -m "chore: add <패키지명> dependency"
 
 ---
 
-## 10. 자주 묻는 질문 (FAQ)
+## 9. 자주 묻는 질문 (FAQ)
 
 **Q. `uv sync`와 `uv add`의 차이는 무엇인가요?**
 `uv sync`는 `uv.lock`에 기록된 버전 그대로 설치(재현)합니다. `uv add`는 새 패키지를 추가하고 `uv.lock`을 업데이트합니다. 클론 후 첫 세팅에는 `uv sync`, 새 패키지가 필요할 때는 `uv add`를 사용하세요.

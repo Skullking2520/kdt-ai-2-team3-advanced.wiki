@@ -36,6 +36,13 @@
 | **테스트 파일** | `test_*.py` | `test_services.py` |
 | **실행 도구** | `uv run pytest` | 최신 의존성 환경 유지 |
 
+특정 파일만 실행: uv run pytest tests/test_auth.py
+
+특정 키워드로 실행: uv run pytest -k "login" (이름에 login이 포함된 테스트만 실행)
+
+패키지 경로 인식: 
+만약 src/ 폴더 구조를 사용 중이라면 pyproject.toml에 pythonpath = ["src"]를 추가해야 테스트 코드에서 본문을 정상적으로 import 할 수 있습니다.
+
 ### 🛠️ uv 및 Lint/Formatter 설정
 
 - **Linter/Formatter**: `ruff` 사용 (uv와 연동하여 최단 시간 처리)

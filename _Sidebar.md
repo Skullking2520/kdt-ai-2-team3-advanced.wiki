@@ -13,7 +13,7 @@
 - [🗺️ 서비스 아키텍처](Wiki_Architecture)
 - [🗄️ 데이터베이스(ERD)](Wiki_Database)
 - [🔌 API 상세 명세](Wiki_API)
-
+- [🗺️ Architecture Decision Record](Wiki_ADR)
 ---
 
 ### 🛠️ 개발 규칙

@@ -31,6 +31,8 @@ graph TD
 
 # 기본프로젝트 최종
 
+TODO: 실제로 바꿔주세요.
+
 ```mermaid
 graph LR
     subgraph Frontend_Layer [Presentation Layer]

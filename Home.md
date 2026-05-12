@@ -37,11 +37,15 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 * [Nginx](Wiki_BE_Nginx)
 * [Fastapi](Wiki_BE_Fastapi)
 * [MYSQL, CloudDB for MySQL](Wiki_BE_MYSQL)
+* [Prometheus, Grafana](Wiki_INFRA_Monitoring)
 
-#### 인프라
+#### 인프라와 CI/CD
 * [Cloud와 Naver Cloud Platform, DNS, SSH](Wiki_INFRA_Basic)
 * [Terraform](Wiki_INFRA_Terraform)
-* [Prometheus, Grafana](Wiki_INFRA_Monitoring)
+* [CI, CD, 무중단 배포](Wiki_cicd)
+
+#### 클라우드 네이티브
+* [가상화, 컨테이너, Docker](Wiki_Docker)
 
 #### 모델 훈련
 기본: python, numpy, pandas, Seaborn 등 기본 데이터분석 라이브러리 생략

@@ -19,7 +19,25 @@
 
 ### 4. 📚 기타
 * [자주 묻는 질문(FAQ)](Wiki_FAQ)
-* [트러블슈팅 로그](Wiki_Troubleshooting)
 
-### 5. 사용하는 기술 스택 기본 개념 정리하기
+### 5. 📖 사용하는 기술 스택 기본 개념 정리하기
+
+#### 공통
+
+Git, Github, Macbook terminal, ai coding tool (생략)
+
+#### 프론트엔드
+* [HTML, CSS, JS, npm project, pnpm](Wiki_FE_BASIC)
 * [React](Wiki_React)
+* [Tailwindcss](Wiki_Tailwindcss)
+* [Vite](Wiki_Vite)
+
+#### 백엔드
+* [HTTP, DB, API](Wiki_BE_BASIC)
+* [Fastapi](Wiki_BE_Fastapi)
+* [MYSQL, CloudDB for MySQL](Wiki_BE_MYSQL)
+
+#### 인프라
+* [Cloud와 Naver Cloud Platform](Wiki_INFRA_Basic)
+* [Terraform](Wiki_INFRA_Terraform)
+

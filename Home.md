@@ -44,7 +44,7 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 * [Prometheus, Grafana](Wiki_INFRA_Monitoring)
 
 #### 모델 훈련
-기본: python, numpy, pandas 등 기본 데이터분석 라이브러리 생략
+기본: python, numpy, pandas, Seaborn 등 기본 데이터분석 라이브러리 생략
 * [Pytorch, HuggingFace](Wiki_Model_Training_Pytorch_HuggingFace)
 * [Electra, KcElectra](Wiki_Model_Kcelectra)
 

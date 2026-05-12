@@ -514,6 +514,8 @@ function SearchResult({ query }) {
 - 파일 1개당 컴포넌트 1개를 원칙으로 합니다.
 - 파일명은 컴포넌트명과 동일하게 작성합니다 (PascalCase).
 - 확장자는 `.jsx`를 사용합니다.
+
+```txt
 src/
 ├── components/          # 여러 페이지에서 재사용되는 공통 컴포넌트
 │   ├── Button.jsx
@@ -524,6 +526,7 @@ src/
 │   └── UserDetail.jsx
 ├── App.jsx
 └── main.jsx
+```
 
 ### import / export
 

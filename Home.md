@@ -21,5 +21,5 @@
 * [자주 묻는 질문(FAQ)](Wiki_FAQ)
 * [트러블슈팅 로그](Wiki_Troubleshooting)
 
-### 5. 발표 준비
-* [팀원이름: 발표 자료 및 발표 대본](Presentation)
+### 5. 사용하는 기술 스택 기본 개념 정리하기
+* [React](Wiki_React)

@@ -34,10 +34,19 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 
 #### 백엔드
 * [HTTP, DB, API](Wiki_BE_BASIC)
+* [Nginx](Wiki_BE_Nginx)
 * [Fastapi](Wiki_BE_Fastapi)
 * [MYSQL, CloudDB for MySQL](Wiki_BE_MYSQL)
 
 #### 인프라
-* [Cloud와 Naver Cloud Platform](Wiki_INFRA_Basic)
+* [Cloud와 Naver Cloud Platform, DNS, SSH](Wiki_INFRA_Basic)
 * [Terraform](Wiki_INFRA_Terraform)
+* [Prometheus, Grafana](Wiki_INFRA_Monitoring)
 
+#### 모델 훈련
+기본: python, numpy, pandas 등 기본 데이터분석 라이브러리 생략
+* [Pytorch, HuggingFace](Wiki_Model_Training_Pytorch_HuggingFace)
+* [Electra, KcElectra](Wiki_Model_Kcelectra)
+
+#### 모델 배포
+* [HuggingFace InferenceClient, Endpoint](Wiki_MODEL_Deploy_Huggingface)

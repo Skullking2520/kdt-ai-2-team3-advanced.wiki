@@ -25,4 +25,3 @@
 
 ### 📚 기타 자료
 - [❓ 자주 묻는 질문(FAQ)](Wiki_FAQ)
-- [⚠️ 트러블슈팅 로그](Wiki_Troubleshooting)

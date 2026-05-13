@@ -34,6 +34,7 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 
 #### 백엔드
 * [HTTP, DB, API](Wiki_BE_BASIC)
+* [OS, Network, DataStructure, Computer Architecture](Wiki_BE_BASIC_OS)
 * [Nginx](Wiki_BE_Nginx)
 * [Fastapi](Wiki_BE_Fastapi)
 * [MYSQL, CloudDB for MySQL](Wiki_BE_MYSQL)

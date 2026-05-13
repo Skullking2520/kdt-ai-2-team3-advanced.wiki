@@ -38,7 +38,8 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 * [Nginx](Wiki_BE_Nginx)
 * [Fastapi](Wiki_BE_Fastapi)
 * [MYSQL, CloudDB for MySQL](Wiki_BE_MYSQL)
-* [Prometheus, Grafana](Wiki_INFRA_Monitoring)
+* [Prometheus, Grafana](Wiki_BE_Monitoring)
+* [부하테스트 Locust](Wiki_BE_Locust)
 
 #### 인프라와 CI/CD
 * [Cloud와 Naver Cloud Platform, SSH](Wiki_INFRA_Basic)

@@ -41,7 +41,7 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 * [Prometheus, Grafana](Wiki_INFRA_Monitoring)
 
 #### 인프라와 CI/CD
-* [Cloud와 Naver Cloud Platform, DNS, SSH](Wiki_INFRA_Basic)
+* [Cloud와 Naver Cloud Platform, SSH](Wiki_INFRA_Basic)
 * [Terraform](Wiki_INFRA_Terraform)
 * [CI, CD, 무중단 배포](Wiki_cicd)
 * [Github Action](Wiki_githubaction)

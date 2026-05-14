@@ -12,10 +12,10 @@
 * 모니터링 편의성, 리소스 효율성, 워커 재시작 성능을 모두 만족하는 최적의 방안 모색.
 
 ### 🎯 결정 (Decision)
-Docker 서비스 배포 시 Gunicorn을 제외하고 **Uvicorn을 단독 프로세스로 실행**하도록 `Dockerfile`을 구성합니다. 멀티 프로세스 제어와 라우팅은 인프라 레이어(Nginx)에 전적으로 위임합니다.
+Docker 서비스 배포 시 Gunicorn을 제외하고 **Uvicorn을 단독 프로세스로 실행**하도록 `Dockerfile`을 구성합니다. 멀티 프로세스 제어와 라우팅은 인프라 레이어(Nginx)에 전적으로 위임합니다. 
 
 ### ⚖️ 대안 및 비교 (Alternatives)
-* **Gunicorn + UvicornWorker:** VM 환경에 적합하나, 프로메테우스 멀티프로세스 파일 청소 오버헤드가 크고 메모리 소모가 많아 기각.
+* **Gunicorn + UvicornWorker:** VM 환경에 적합하나, 프로메테우스 멀티프로세스 파일 청소 오버헤드가 크고 메모리 소모가 많아 기각. Gunicorn을 멀티 워커(Multi-worker) 환경으로 실행할 때 Prometheus 메트릭이 꼬이거나 불일치가 발생하는 주된 이유는 각 워커가 독립적인 메모리 공간을 가지며, 메트릭을 공유하지 않기 때문입니다.
 * **Uvicorn 멀티 워커 (`--workers`):** 컨테이너 내부 다중화보다 컨테이너 자체를 Scale-out 하는 것이 인프라 관리에 유리하여 k8s에서는 기각 대상이나,
 여기서는 docker compose를 쓰기 때문에 워커 개수를 vCPU * 2 + 1인 4개 정도로 합니다.
 

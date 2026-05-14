@@ -26,8 +26,16 @@
 
 # FE
 
+* [FE ADR](Wiki_Model_FE_ADR)
+
 # BE
 
-# AI 훈련 
+* [BE ADR](Wiki_Model_BE_ADR)
+
+# AI 훈련
+
+* [AI Training ADR](Wiki_Model_AI_TRAINING_ADR) 
 
 # AI 추론 및 모델 배포
+
+* [AI Deployment ADR](Wiki_Model_AI_DEPLOYMENT_ADR)

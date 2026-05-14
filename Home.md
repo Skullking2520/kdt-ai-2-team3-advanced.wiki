@@ -53,7 +53,8 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 #### 모델 훈련
 기본: python, numpy, pandas, Seaborn 등 기본 데이터분석 라이브러리 생략
 * [Pytorch, HuggingFace](Wiki_Model_Training_Pytorch_HuggingFace)
-* [Electra, KcElectra](Wiki_Model_Kcelectra)
+* [스미싱 탐지 인코더: Electra, KcElectra](Wiki_Model_Kcelectra)
+* [스미싱 이유 디코더: Gemma2.0](Wiki_Model_Gemma2.0)
 
 #### 모델 배포
 * [HuggingFace InferenceClient, Endpoint](Wiki_MODEL_Deploy_Huggingface)

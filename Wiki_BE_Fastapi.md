@@ -581,4 +581,4 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4  # 프로덕션
 ## 참고 자료
 
 - [FastApi 공식 문서 (한국어)](https://fastapi.tiangolo.com/ko/learn/)
-- [Securing-FastAPI-Applications](https://github.com/VolkanSah/Securing-FastAPI-Applications)]
+- [Securing-FastAPI-Applications](https://github.com/VolkanSah/Securing-FastAPI-Applications)

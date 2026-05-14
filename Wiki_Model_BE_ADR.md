@@ -16,7 +16,8 @@ Docker 서비스 배포 시 Gunicorn을 제외하고 **Uvicorn을 단독 프로�
 
 ### ⚖️ 대안 및 비교 (Alternatives)
 * **Gunicorn + UvicornWorker:** VM 환경에 적합하나, 프로메테우스 멀티프로세스 파일 청소 오버헤드가 크고 메모리 소모가 많아 기각.
-* **Uvicorn 멀티 워커 (`--workers`):** 컨테이너 내부 다중화보다 컨테이너 자체를 Scale-out 하는 것이 인프라 관리에 유리하여 기각.
+* **Uvicorn 멀티 워커 (`--workers`):** 컨테이너 내부 다중화보다 컨테이너 자체를 Scale-out 하는 것이 인프라 관리에 유리하여 k8s에서는 기각 대상이나,
+여기서는 docker compose를 쓰기 때문에 워커 개수를 vCPU * 2 + 1인 4개 정도로 합니다.
 
 ### 🚀 결과 (Consequences)
 * **장점 (+):** 프로메테우스 연동 단순화로 데이터 신뢰성 극대화, 마스터 프로세스 제거로 리소스 경량화, FastAPI 표준 아키텍처 준수.

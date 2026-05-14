@@ -575,3 +575,10 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4  # 프로덕션
 
 > **실무 팁:**  
 > DB 스키마 변경 이력 관리는 `Base.metadata.create_all()` 대신 **Alembic** 마이그레이션을 사용하십시오. 프로덕션 환경에서 테이블을 안전하게 변경할 수 있습니다 (`pip install alembic`).
+
+---
+
+## 참고 자료
+
+- [FastApi 공식 문서 (한국어)](https://fastapi.tiangolo.com/ko/learn/)
+- [Securing-FastAPI-Applications](https://github.com/VolkanSah/Securing-FastAPI-Applications)]

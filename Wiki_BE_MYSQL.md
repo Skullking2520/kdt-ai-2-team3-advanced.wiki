@@ -206,7 +206,8 @@ mysql -h 127.0.0.1 -P 3307 -u appuser -p mydb
 <hr>
 <h2>9. 실무 설정 예시 모음</h2>
 <h3>9.1 FastAPI + SQLAlchemy 연결 설정</h3>
-<pre><code class="language-python">
+
+```python
 # database.py
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
@@ -228,7 +229,8 @@ engine = create_engine(
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
-</code></pre>
+```
+
 <h3>9.2 ORM 모델 정의</h3>
 <pre><code class="language-python"># models.py
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Index
@@ -743,7 +745,8 @@ Base = declarative_base()
 
 ### 9.2 ORM 모델 정의
 
-```python
+```txt
+
 # models.py
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Index
 from sqlalchemy.orm import relationship

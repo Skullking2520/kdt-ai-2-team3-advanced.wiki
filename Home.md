@@ -25,6 +25,7 @@
 #### 공통
 
 Git, Github, Macbook terminal, ai coding tool (생략)
+uv와 ruff 등 린터, 포맷터는 프로젝트 설정 방법 위키나 docs/scaffolding.md 참조
 
 #### 프론트엔드
 * [HTML, CSS, JS, npm project, pnpm](Wiki_FE_BASIC)

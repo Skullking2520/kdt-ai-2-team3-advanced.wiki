@@ -249,6 +249,168 @@ chmod 600 ~/.ssh/config
 
 ---
 
+## 3. 클라우드 심화
+
+### 3.1 클라우드 서비스 모델 (Cloud Service Models)
+
+클라우드는 **어느 계층까지 공급자가 관리하느냐**에 따라 세 가지 모델로 구분된다.
+
+```
+책임 범위 비교 (아래로 갈수록 직접 관리 영역 증가)
+
+         IaaS                 PaaS                 SaaS
+┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│   Application   │  │   Application   │  │   Application   │ ← 공급자 관리
+│   Runtime       │  │   Runtime       │  │   Runtime       │
+│   OS            │  │   OS            │  │   OS            │
+│   Virtalization │  │   Virtalization │  │   Virtalization │
+│   Server        │  │   Server        │  │   Server        │
+│   Storage       │  │   Storage       │  │   Storage       │
+│   Network       │  │   Network       │  │   Network       │ ← 공급자 관리
+└─────────────────┘  └─────────────────┘  └─────────────────┘
+  사용자가 OS부터       런타임까지 공급자      전부 공급자 관리
+  직접 관리             관리, 앱만 개발
+```
+
+| 모델 | 설명 | NCP 예시 | AWS 예시 | 주 사용 대상 |
+|------|------|---------|---------|------------|
+| **IaaS** (Infrastructure as a Service) | 가상 서버·네트워크 제공. OS·미들웨어는 직접 설치 | Server, VPC | EC2, VPC | 인프라 팀 |
+| **PaaS** (Platform as a Service) | 런타임·DB 등 플랫폼 제공. 앱 코드만 배포 | Cloud DB, Cloud Functions | RDS, Elastic Beanstalk | 개발팀 |
+| **SaaS** (Software as a Service) | 완성된 소프트웨어를 구독 형태로 제공 | Workplace (협업툴) | WorkMail | 최종 사용자 |
+
+> **💡 팁**: 인프라 엔지니어는 주로 **IaaS** 영역을 다루며, OS 설치부터 미들웨어 구성까지 직접 책임진다.
+
+---
+
+### 3.2 Auto Scaling
+
+트래픽 변화에 따라 **서버 수를 자동으로 늘리거나 줄이는** 기능.
+수동으로 서버를 추가하지 않아도 부하에 대응할 수 있다.
+
+```
+트래픽 급증 시 (Scale Out):
+  LB → [Server 1] [Server 2]  →  LB → [Server 1] [Server 2] [Server 3] [Server 4]
+                                        ↑ 자동으로 서버 추가
+
+트래픽 감소 시 (Scale In):
+  LB → [Server 1] [Server 2] [Server 3] [Server 4]  →  LB → [Server 1] [Server 2]
+                                                              ↑ 자동으로 서버 제거
+```
+
+| 용어 | NCP | AWS | Azure | GCP |
+|------|-----|-----|-------|-----|
+| Auto Scaling 그룹 | **Auto Scaling Group** | Auto Scaling Group | VM Scale Set | Managed Instance Group |
+| 최소 서버 수 | Min | Min Size | Minimum | Min Replicas |
+| 최대 서버 수 | Max | Max Size | Maximum | Max Replicas |
+| 기준 서버 이미지 | **내 서버 이미지** | Launch Template | Custom Image | Instance Template |
+
+**핵심 설정값**
+
+```
+Min Capacity  : 항상 유지할 최소 서버 수 (예: 2 → 장애 대비 최소 2대 유지)
+Max Capacity  : 최대 확장 가능한 서버 수 (예: 10 → 비용 폭증 방지)
+Desired       : 평상시 목표 서버 수 (예: 2)
+
+스케일 아웃 조건 예시: CPU 사용률 > 70% 가 5분 지속 → 서버 2대 추가
+스케일 인  조건 예시: CPU 사용률 < 30% 가 10분 지속 → 서버 1대 제거
+```
+
+> **💡 팁**: Auto Scaling이 효과를 발휘하려면 서버가 **Stateless**(상태를 서버 로컬에 저장하지 않음)해야 한다. 세션·파일은 외부 스토리지(Object Storage, DB)에 저장한다.
+
+---
+
+### 3.3 스토리지 유형 비교
+
+클라우드에서 사용하는 스토리지는 용도에 따라 세 가지로 구분된다.
+
+```
+┌──────────────────────────────────────────────────────┐
+│  Block Storage       Object Storage    File Storage   │
+│  (블록 스토리지)      (오브젝트)         (파일)          │
+│                                                       │
+│  [서버 OS 디스크]    [이미지·로그 파일]  [공유 폴더]    │
+│  HDD/SSD처럼 마운트  URL로 접근         NFS 마운트     │
+│  단일 서버 전용       다수 서버 공유     다수 서버 공유  │
+└──────────────────────────────────────────────────────┘
+```
+
+| 구분 | NCP | AWS | 주 용도 |
+|------|-----|-----|--------|
+| **Block Storage** | **Block Storage** | EBS | 서버 OS 디스크, DB 데이터 파일 |
+| **Object Storage** | **Object Storage** | S3 | 이미지·동영상·로그·정적 파일 배포 |
+| **File Storage** | **NAS** | EFS | 여러 서버가 동시에 접근하는 공유 폴더 |
+
+---
+
+### 3.4 관리형 데이터베이스 (Managed DB)
+
+클라우드 공급자가 **백업·패치·복제를 자동으로 관리**해 주는 DB 서비스.
+EC2에 직접 MySQL을 설치하는 것과 비교해 운영 부담이 크게 줄어든다.
+
+| 항목 | 직접 설치 (Self-managed) | 관리형 DB (Managed) |
+|------|------------------------|-------------------|
+| 백업 | 직접 스크립트 작성 | 자동 |
+| 패치·업그레이드 | 직접 | 자동 |
+| 복제 (HA) | 직접 구성 | 설정만으로 활성화 |
+| 장애 조치 | 수동 | 자동 Failover |
+
+| NCP | AWS | Azure | GCP |
+|-----|-----|-------|-----|
+| **Cloud DB for MySQL** | RDS (MySQL/PostgreSQL 등) | Azure Database | Cloud SQL |
+| **Cloud DB for Redis** | ElastiCache | Azure Cache for Redis | Memorystore |
+
+> **💡 팁**: 운영 환경 DB는 관리형 서비스를 사용하는 것이 원칙이다. 직접 설치는 특수한 커스터마이징이 필요한 경우에만 고려한다.
+
+---
+
+### 3.5 CDN (Content Delivery Network)
+
+전 세계 **엣지 서버에 정적 파일을 캐싱**하여 사용자와 가까운 서버에서 콘텐츠를 제공, 응답 속도를 개선한다.
+
+```
+CDN 없는 경우:
+  해외 사용자 → (긴 물리적 거리) → 한국 Origin 서버
+
+CDN 있는 경우:
+  해외 사용자 → 가까운 엣지 서버 (캐시 히트) → 즉시 응답
+                      ↓ 캐시 미스 시에만
+               한국 Origin 서버에서 fetch 후 캐싱
+```
+
+| NCP | AWS | Azure | GCP |
+|-----|-----|-------|-----|
+| **CDN** | CloudFront | Azure CDN | Cloud CDN |
+
+- 정적 파일(이미지·JS·CSS) 배포, 글로벌 서비스에 필수적으로 적용한다.
+
+---
+
+### 3.6 모니터링 & 알림
+
+서버 상태를 실시간으로 감시하고 이상 발생 시 **알림을 자동으로 발송**하는 서비스.
+
+| 수집 항목 | 설명 |
+|---------|------|
+| **CPU 사용률** | 지속적으로 높으면 서버 스펙 업그레이드 또는 Scale Out 검토 |
+| **메모리 사용률** | OOM(Out of Memory) 발생 전 임계치 알림 설정 |
+| **디스크 사용률** | 디스크 풀(full) 상태는 서비스 장애로 직결 |
+| **네트워크 In/Out** | 트래픽 급증·DDoS 감지 |
+
+```
+# 알림 설정 예시 (임계치 기반)
+CPU 사용률 > 80%  가 5분 지속  → Slack / 이메일 알림
+디스크 사용률 > 85%           → Slack / 이메일 알림
+서버 응답 없음 (Health Check 실패) → 즉시 알림
+```
+
+| NCP | AWS | Azure | GCP |
+|-----|-----|-------|-----|
+| **Cloud Insight** | CloudWatch | Azure Monitor | Cloud Monitoring |
+
+> **💡 팁**: 디스크 알림은 **85% 시점**에 설정한다. 100% 도달 후에는 로그 파일조차 기록되지 않아 원인 파악이 어렵다.
+
+---
+
 ## 참고: 클라우드 공통 개념 요약
 
 | 개념 | 설명 |

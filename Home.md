@@ -58,4 +58,4 @@ Git, Github, Macbook terminal, ai coding tool (생략)
 * [스미싱 이유 디코더: Gemma2.0](Wiki_Model_Gemma2.0)
 
 #### 모델 배포
-* [HuggingFace InferenceClient, Endpoint](Wiki_MODEL_Deploy_Huggingface)
+* [HuggingFace InferenceClient, Endpoint, Langsmith 모니터링](Wiki_MODEL_Deploy_Huggingface)

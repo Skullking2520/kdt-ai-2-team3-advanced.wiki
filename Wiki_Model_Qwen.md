@@ -21,7 +21,7 @@
 ### 2-1. 비교 실험 개요
 
 스미싱 탐지 시스템의 설명 생성 모듈에 적합한 모델을 선정하기 위해  
-**Few-shot 프롬프팅** 방식과 **LoRA 파인튜닝** 방식을 비교하였다.
+**Few-shot 프롬프팅** 방식과 **LoRA 파인튜닝** 방식을 비교
 
 - **Group A** — Few-shot 프롬프팅 3종 비교: `gemma2:2b` / `exaone3.5:2.4b` / `qwen3:1.7b`
 - **Group B** — Qwen3 LoRA 파인튜닝 효과: `qwen3:1.7b` → `LoRA r=8` → `LoRA r=16`

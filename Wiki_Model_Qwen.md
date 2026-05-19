@@ -47,19 +47,23 @@
 
 ### 2-3. 실험 결과
 
-| 모델 | BERTScore ↑ | Feature-Alignment ↑ | avg_length ↓ | 추론 시간 ↓ |
-|------|:-----------:|:-------------------:|:------------:|:-----------:|
-| Qwen3-LoRA-r16 | 0.7110 | **0.4687** | 190.4 | 3.11s |
-| Qwen3-LoRA-r8 | 0.7022 | 0.4659 | 191.6 | 3.05s |
-| exaone3.5:2.4b (Few-shot) | 0.6941 | 0.4179 | 157.0 | 0.90s |
-| **qwen3:1.7b (Few-shot)** | 0.6979 | 0.4216 | **95.4** | **0.59s** |
-| gemma2:2b (Few-shot) | 0.6778 | 0.4263 | 136.2 | 0.99s |
-
 **Group A — Few-shot 3종 비교**
+
+<img width="1900" height="400" alt="compare_fewshot" src="https://github.com/user-attachments/assets/34550a4f-5598-4668-a1ab-0c1623b01879" />
+
+| 모델 | BERTScore ↑ | Feature-Alignment ↑ | avg_length ↓ | avg_time_sec ↓ |
+|------|:-----------:|:-------------------:|:------------:|:--------------:|
+| **qwen3:1.7b** | **0.6979** | 0.4216 | **95.4** | **0.59s** |
+| exaone3.5:2.4b | 0.6941 | 0.4179 | 157.0 | 0.90s |
+| gemma2:2b | 0.6778 | **0.4263** | 136.2 | 0.99s |
+
+
 - `qwen3:1.7b`가 BERTScore·추론 속도 모두 우위
 - Few-shot 환경에서 Qwen3 계열이 가장 적합
 
 **Group B — Qwen3 LoRA 파인튜닝 효과**
+
+<img width="1900" height="400" alt="compare_lora" src="https://github.com/user-attachments/assets/1fd117f0-dbc4-4873-b4f1-9a63b8bbe00a" />
 
 | | Few-shot | LoRA r=8 | LoRA r=16 |
 |---|:---:|:---:|:---:|
@@ -73,6 +77,8 @@
 - r=8과 r=16의 추론 시간 차이(0.056s)가 무시 가능한 수준이므로 성능 우위의 r=16 선택
 
 ### 2-4. WandB 학습 곡선 분석 (LoRA r=8 vs r=16)
+
+<img width="1102" height="681" alt="image" src="https://github.com/user-attachments/assets/2911f6c1-69fc-4161-bc8a-ffb65b199cf8" />
 
 | 지표 | r=8 | r=16 |
 |------|:---:|:----:|

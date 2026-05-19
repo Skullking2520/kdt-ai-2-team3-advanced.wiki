@@ -31,31 +31,27 @@ graph TD
 
 # 기본프로젝트 최종
 
-TODO: 실제로 바꿔주세요.
-
 ```mermaid
 graph LR
     subgraph Frontend_Layer [Presentation Layer]
-        React[React + TailwindCSS]
-        State[State Management: TanStack Query]
+        React[React + TailwindCSS + Vite]
     end
 
     subgraph Backend_Layer [Application Layer]
         FastAPI[FastAPI Server]
-        Auth[JWT / OAuth2 Auth]
-        DB[(PostgreSQL / Redis)]
+        DB[(MySQL)]
     end
 
     subgraph Inference_Layer [Model Serving Layer]
         HF[Hugging Face Endpoints / TGI]
         Engine[Inference Engine: vLLM or Triton]
-        Model[KcELECTRA / Decoder AI Model]
+        Model[KcELECTRA / Qwen 3 1.7b]
     end
 
     %% Flow
     React -->|Async API Request| FastAPI
     FastAPI -->|Validate & Store| DB
-    FastAPI -->|REST/gRPC Inference| HF
+    FastAPI -->|REST Inference| HF
     HF --> Engine
     Engine --> Model
     Model -->|Logits/Results| FastAPI

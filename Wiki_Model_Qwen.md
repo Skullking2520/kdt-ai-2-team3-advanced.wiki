@@ -12,7 +12,7 @@
 
 인코더가 스미싱으로 분류한 문자에 한해서만 디코더를 호출합니다.  
 정상 문자는 디코더 호출 없이 고정 문구를 반환합니다.  
-인코더·디코더 모두 HF Dedicated Endpoint로 배포하여 운용합니다.
+인코더 - HF Dedicated Endpoint, 디코더 - HF Inference Providers로 배포하여 운용합니다.
 
 ---
 

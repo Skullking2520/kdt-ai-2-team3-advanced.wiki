@@ -19,6 +19,7 @@
 
 ### 4. 📚 기타
 * [자주 묻는 질문(FAQ)](Wiki_FAQ)
+* [트러블슈팅(TroubleShooting)](Wiki_TroubleShooting)
 
 ### 5. 📖 사용하는 기술 스택 기본 개념 정리하기
 

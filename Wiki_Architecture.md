@@ -31,6 +31,8 @@ graph TD
 
 # 기본프로젝트 최종
 
+### 전체 아키텍쳐 
+
 ```mermaid
 graph LR
     subgraph Frontend_Layer [Presentation Layer]
@@ -58,6 +60,9 @@ graph LR
     FastAPI -->|JSON Response| React
 ```
 
+# ncp 아키텍쳐
+
+<img width="1024" height="572" alt="Image" src="https://github.com/user-attachments/assets/e0556c75-a52b-47c6-a9c9-adaa3efa3191" />
 # 심화프로젝트 중간
 
 RAG + LLM 성능 비교 및 대규모 전처리 파이프라인

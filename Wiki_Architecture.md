@@ -34,7 +34,7 @@ graph TD
 ### 전체 아키텍쳐 
 
 ```mermaid
-graph LR
+graph TD
     subgraph Frontend_Layer [Presentation Layer]
         React[React + TailwindCSS + Vite]
     end
@@ -47,17 +47,41 @@ graph LR
     subgraph Inference_Layer [Model Serving Layer]
         HF[Hugging Face Endpoints / TGI]
         Engine[Inference Engine: vLLM or Triton]
-        Model[KcELECTRA / Qwen 3 1.7b]
+        Model_KC[KcELECTRA Model]
+        Model_Qwen[Qwen 3 1.7b Model]
     end
 
-    %% Flow
-    React -->|Async API Request| FastAPI
-    FastAPI -->|Validate & Store| DB
-    FastAPI -->|REST Inference| HF
-    HF --> Engine
-    Engine --> Model
-    Model -->|Logits/Results| FastAPI
-    FastAPI -->|JSON Response| React
+    %% Flow Start
+    React -->|1. Async API Request| FastAPI
+    FastAPI -->|2. Check Static DB| DB
+    
+    %% Branch 1: DB Match
+    DB -->|3. Found in DB?| Cond_DB{is_smishing?}
+    Cond_DB -->|Yes: Static Block| FastAPI
+    
+    %% Branch 2: DB Miss -> KcELECTRA Inference
+    Cond_DB -->|No: Dynamic Check| HF
+    HF -->|4. REST Inference| Engine
+    Engine --> Model_KC
+    
+    %% Branch 3: KcELECTRA Result Check
+    Model_KC -->|5. Logits/Results| FastAPI
+    FastAPI -->|6. Model Judgement| Cond_KC{is_smishing?}
+    
+    %% Branch 4: KcELECTRA says No
+    Cond_KC -->|No: Normal Text| React
+    
+    %% Branch 5: KcELECTRA says Yes -> Deep Analysis via Qwen
+    Cond_KC -->|Yes: Deep Analysis| Model_Qwen
+    Model_Qwen -->|7. Generative Analysis| FastAPI
+    
+    %% Final Return to Frontend
+    FastAPI -->|8. JSON Response| React
+
+    %% Node Styles
+    style Cond_DB fill:#fff2cc,stroke:#d6b656,stroke-width:2px;
+    style Cond_KC fill:#fff2cc,stroke:#d6b656,stroke-width:2px;
+
 ```
 
 # ncp 아키텍쳐

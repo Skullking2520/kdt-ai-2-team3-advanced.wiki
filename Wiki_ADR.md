@@ -34,7 +34,11 @@
 
 # AI 훈련
 
-* [AI Training ADR](Wiki_Model_AI_TRAINING_ADR) 
+* [AI Training ADR](Wiki_Model_AI_TRAINING_ADR)
+
+# MLops, LLMops, ai monitoring
+
+* [AI ops, monitoring ADR](Wiki_Model_AI_MONITORING_ADR)  
 
 # AI 추론 및 모델 배포
 

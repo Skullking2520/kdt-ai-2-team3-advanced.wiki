@@ -69,7 +69,7 @@ uv run uvicorn ai_service.main:app --reload --port 8080
 - `GET /api/v1/health`
 - `POST /api/v1/vectordb/upsert`
 - `POST /api/v1/vectordb/retrieve`
-- `POST /api/v1/graph/invoke` -> 백엔드에서 인코더 이후 호출한 것
+- `POST /api/v1/graph/invoke` -> 백엔드에서 인코더 이후 호출할 것! (랭그래프이긴 한데 일단)
 
 ## RAG 평가
 - `src/ai_service/run_eval.py`

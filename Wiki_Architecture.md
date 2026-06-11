@@ -1,92 +1,3 @@
-# 기본프로젝트 중간
-
-```mermaid
-graph TD
-    subgraph Client_Side [User Interface]
-        UI[Streamlit Web Page]
-        Input[Smishing Candidate Text Input]
-    end
-
-    subgraph Local_Server [Local Environment]
-        App[Streamlit App Script]
-        
-        subgraph Model_Pipeline [Inference Engine]
-            TK[Huggingface Tokenizer: KcELECTRA]
-            MDL[KcELECTRA Encoder Model]
-            Post[Post-processing: Softmax/Argmax]
-        end
-        
-        Cache[(Streamlit Cache: @st.cache_resource)]
-    end
-
-    Input --> UI
-    UI --> App
-    App --> Cache
-    Cache -.->|Load Once| MDL
-    App --> TK
-    TK --> MDL
-    MDL --> Post
-    Post --> UI
-```
-
-# 기본프로젝트 최종
-
-### 전체 아키텍쳐 
-
-```mermaid
-graph TD
-    subgraph Frontend_Layer [Presentation Layer]
-        React[React + TailwindCSS + Vite]
-    end
-
-    subgraph Backend_Layer [Application Layer]
-        FastAPI[FastAPI Server]
-        DB[(MySQL)]
-    end
-
-    subgraph Inference_Layer [Model Serving Layer]
-        HF[Hugging Face Endpoints / TGI]
-        Engine[Inference Engine: vLLM or Triton]
-        Model_KC[KcELECTRA Model]
-        Model_Qwen[Qwen 3 1.7b Model]
-    end
-
-    %% Flow Start
-    React -->|1. Async API Request| FastAPI
-    FastAPI -->|2. Check Static DB| DB
-    
-    %% Branch 1: DB Match
-    DB -->|3. Found in DB?| Cond_DB{is_smishing?}
-    Cond_DB -->|Yes: Static Block| FastAPI
-    
-    %% Branch 2: DB Miss -> KcELECTRA Inference
-    Cond_DB -->|No: Dynamic Check| HF
-    HF -->|4. REST Inference| Engine
-    Engine --> Model_KC
-    
-    %% Branch 3: KcELECTRA Result Check
-    Model_KC -->|5. Logits/Results| FastAPI
-    FastAPI -->|6. Model Judgement| Cond_KC{is_smishing?}
-    
-    %% Branch 4: KcELECTRA says No
-    Cond_KC -->|No: Normal Text| React
-    
-    %% Branch 5: KcELECTRA says Yes -> Deep Analysis via Qwen
-    Cond_KC -->|Yes: Deep Analysis| Model_Qwen
-    Model_Qwen -->|7. Generative Analysis| FastAPI
-    
-    %% Final Return to Frontend
-    FastAPI -->|8. JSON Response| React
-
-    %% Node Styles
-    style Cond_DB fill:#fff2cc,stroke:#d6b656,stroke-width:2px;
-    style Cond_KC fill:#fff2cc,stroke:#d6b656,stroke-width:2px;
-
-```
-
-# ncp 아키텍쳐
-
-<img width="1024" height="572" alt="Image" src="https://github.com/user-attachments/assets/e0556c75-a52b-47c6-a9c9-adaa3efa3191" />
 # 심화프로젝트 중간
 
 RAG + LLM 성능 비교 및 대규모 전처리 파이프라인
@@ -172,6 +83,52 @@ graph TD
     class AI_Electra,LG_Router,sLLM_Ollama ai;
     class News_API,DE_Lanes,Scheduler de;
     class LangFuse_Dash monitor;
+```
+
+### 전체 sequence Diagram
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User as 사용자
+    participant FE as React Frontend
+    participant BE as FastAPI Server
+    participant OCR as OCR Engine (Paddle/Clova)
+    participant DB as MySQL (Static Pattern)
+    participant EL as KC-Electra (Fast Model)
+    participant LG as LangGraph (sLLM + ChromaDB)
+    participant LF as LangFuse Monitor
+
+    User->>FE: 의심 문자 수신 및 업로드 (텍스트 또는 이미지)
+    FE->>BE: POST /api/v1/analyze
+    
+    alt 이미지가 첨부된 경우
+        BE->>OCR: 이미지 데이터 전달
+        OCR-->>BE: 텍스트 추출 결과 반환
+    end
+
+    BE->>DB: [1차 검증] 정적 패턴 매칭 쿼리
+    alt 블랙리스트 매칭 성공
+        DB-->>BE: 스미싱 확정 결과 반환 (즉시 종료)
+    else 정적 패턴 미매칭 (애매함 감지)
+        DB->>EL: [2차 검증] 텍스트 전달
+        
+        alt KC-Electra에서 정상/스미싱 99% 확신
+            EL-->>BE: 고속 분류 결과 반환 (즉시 종료)
+        else 분류 확률 모호 (제로데이 패턴 의심)
+            EL->>LG: [3차 검증] 랭그래프 Naive-RAG 구동
+            critical 랭그래프 내부 파이프라인
+                LG->>LG: Router 노드 분기 판단
+                LG->>LG: ChromaDB 관련 보안 지식 검색
+                LG->>LG: Ollama Qwen2.5 추론 (Few-Shot 적용)
+            end
+            LG-->>BE: 구조화된 JSON 응답 반환 {"is_smishing": true, "reason": "..."}
+            LG-->>LF: 추론 전체 트레이싱 로그 전송 (@observe)
+        end
+    end
+
+    BE-->>FE: 최종 분석 리포트 반환 (JSON)
+    FE-->>User: 결과 화면 UI 시각화 (경고 알림)
 ```
 
 # 심화프로젝트 최종

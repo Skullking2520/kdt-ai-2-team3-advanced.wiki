@@ -91,6 +91,11 @@ graph TD
 
 RAG + LLM 성능 비교 및 대규모 전처리 파이프라인
 
-# 심화프로젝트 최종
+# 심화프로젝트 중간
 
 대규모 통합 파이프라인 구축
+
+<img width="1408" height="768" alt="Gemini_Generated_Image_qy0u25qy0u25qy0u" src="https://github.com/user-attachments/assets/a6d6842f-6f72-49f3-8017-12ddadf405d5" />
+
+
+# 심화프로젝트 최종

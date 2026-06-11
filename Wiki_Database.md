@@ -34,4 +34,4 @@ erDiagram
 
 # Backend 심화 MySQL ERD 설계
 
-# Backend 심화 VectorDB Schema 설계
+# 심화 VectorDB Schema 설계

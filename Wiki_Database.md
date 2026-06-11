@@ -30,3 +30,7 @@ erDiagram
         string description "varchar(255), nullable"
         timestamp created_at "default now"
     }
+
+# Backend 심화 MySQL ERD 설계
+
+# Backend 심화 VectorDB Schema 설계

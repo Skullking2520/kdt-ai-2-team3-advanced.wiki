@@ -34,7 +34,9 @@
 </details>
 
 # ADR 02: GPU 컴퓨팅 배포 플랫폼으로 Modal 선정
+
 <details>
+
 ## 상태 (Status)
 수락됨
 
@@ -48,6 +50,7 @@
 * 서버리스 가상화 기술을 기반으로 GPU 컨테이너를 정의하고 컨텐츠를 배포하는 방식을 채택함
 
 ## 대안 (Alternatives)
+
 <details>
 <summary>1. RunPod / Vast.ai</summary>
 

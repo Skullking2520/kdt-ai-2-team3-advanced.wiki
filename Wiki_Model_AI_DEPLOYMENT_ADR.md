@@ -1,5 +1,5 @@
-```markdown
 # ADR 001: Model Serving Layer Architecture and Technology Stack Selection
+<details> 
 
 ## 상태 (Status)
 수락됨
@@ -31,5 +31,5 @@
 * **부정적 영향:**
   * FastAPI 서버와 모델 서버 간의 네트워크 통신(REST Inference) 비용이 발생하여 네트워크 레이턴시가 추가될 수 있다.
   * 관리해야 하는 인프라 구성 요소(FastAPI, DB, HF/TGI, Inference Engine)가 증가함에 따라 배포 및 모니터팅 시스템의 복잡도가 상승한다.
+</details>
 
-```

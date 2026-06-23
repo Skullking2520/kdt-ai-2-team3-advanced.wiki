@@ -135,7 +135,7 @@ sequenceDiagram
 
 ```mermaid
 graph TD
-    %% 스타일 레이아웃 정의
+
     classDef fe fill:#4D96FF,stroke:#333,stroke-width:2px,color:#fff;
     classDef be fill:#6BCB77,stroke:#333,stroke-width:2px,color:#fff;
     classDef db fill:#FFD93D,stroke:#333,stroke-width:2px,color:#000;
@@ -143,66 +143,77 @@ graph TD
     classDef de fill:#9B5DE5,stroke:#333,stroke-width:2px,color:#fff;
     classDef monitor fill:#4F5D75,stroke:#333,stroke-width:2px,color:#fff;
 
-    %% 1. 프론트엔드 영역
-    subgraph Frontend [UI Layer]
-        FE_React[1. React Frontend<br>의심 SMS 문자 / 이미지 업로드]:::fe
+    %% Frontend
+    subgraph Frontend["UI Layer"]
+        FE_React["React Frontend\n의심 SMS 업로드"]:::fe
     end
 
-    %% 2. 백엔드 및 1차 탐지 영역
-    subgraph Backend [Core API & 1st Line Defense]
-        BE_FastAPI[2. FastAPI Web Server]:::be
-        OCR_Engine[PaddleOCR / ClovaOCR<br>이미지 내 텍스트 추출]:::be
-        DB_MySQL[(3. MySQL<br>정적 패턴 매칭)]:::db
-        AI_Electra[4. KC-Electra<br>고속 딥러닝 탐지]:::ai
+    %% Backend
+    subgraph Backend["Core API and 1st Line Defense"]
+        BE_FastAPI["FastAPI Web Server"]:::be
+        OCR_Engine["PaddleOCR / ClovaOCR\n이미지 텍스트 추출"]:::be
+        DB_MySQL[("MySQL\n정적 패턴 매칭")]:::db
+        AI_Electra["KC-Electra\n딥러닝 탐지 및 재학습"]:::ai
     end
 
-    %% 3. sLLM 및 RAG 추론 영역
-    subgraph AI_Engine [Advanced Multi-Stage Reasoning]
-        LG_Router{5. LangGraph Router<br>제로데이 패턴 감지}:::ai
-        Pinecone_DB[(6. Pinecone<br>Vector 지식 베이스)]:::db
-        sLLM_vLLM[Qwen2.5-7B-Instruct<br>AWS / vLLM]:::ai
+    %% AI Engine
+    subgraph AI_Engine["Advanced Reasoning"]
+        LG_Router{"LangGraph Router\n제로데이 탐지"}:::ai
+        Pinecone_DB[("Pinecone\nVector 지식 베이스")]:::db
+        sLLM_vLLM["Qwen2.5-7B-Instruct\nAWS / vLLM"]:::ai
     end
 
-    %% 4. 데이터 엔지니어링 영역 (주기적 배치)
-    subgraph Data_Pipeline [Data Engineering Pipeline]
-        News_API[보안 뉴스 및 블로그 API]:::de
-        DE_Lanes[DuckDB / S3<br>전처리 및 임베딩]:::de
-        Scheduler[APScheduler<br>주기적 자동 인덱싱]:::de
-        Scheduler[Cleanlab<br>모델의 예측 확률(Predicted Probabilities)과 기존 레이블(Noisy Labels)을 비교하여, 라벨이 잘못되었을 확률을 추정하고 수정]:::de
+    %% Data Pipeline
+    subgraph Data_Pipeline["Data Engineering Pipeline"]
+        Raw_Data[("기존 학습 데이터")]:::de
+        Cleanlab["Cleanlab\n노이즈 라벨 검증"]:::de
+        S3_Storage[("S3 저장소\n클린 데이터")]:::de
+        News_API["보안 뉴스 / 블로그 API"]:::de
+        DE_Lanes["DuckDB / S3\n전처리 및 임베딩"]:::de
+        Scheduler["APScheduler\n주기적 인덱싱"]:::de
     end
 
-    %% 5. 모니터링 영역
-    subgraph Observability [MLOps & QA]
-        LangFuse_Dash[7. LangFuse<br>@observe 트레이싱]:::monitor
+    %% Observability
+    subgraph Observability["MLOps and QA"]
+        LangFuse_Dash["LangFuse\nobserve 트레이싱"]:::monitor
     end
 
-    %% 실시간 탐지 흐름 연결
-    FE_React -->|의심 메시지 전송| BE_FastAPI
-    BE_FastAPI -->|이미지 포함 시| OCR_Engine
-    OCR_Engine -->|추출된 텍스트 합류| DB_MySQL
-    BE_FastAPI -->|1차 검증| DB_MySQL
-    DB_MySQL -->|정적 패턴 미매칭 시| AI_Electra
-    
-    AI_Electra -->|모호함 / 제로데이 의심 분기| LG_Router
-    LG_Router -->|ZERODAY_PATTERN| 
-    Pinecone_DB -->|관련 컨텍스트 반환| sLLM_vLLM
-    LG_Router -->|GENERAL_REASON / RAG 결과 병합| sLLM_vLLM
-    
-    sLLM_vLLM -->|최종 판단 사유 JSON| BE_FastAPI
-    BE_FastAPI -->|클라이언트 반환| FE_React
+    %% 실시간 탐지 흐름
+    FE_React --> BE_FastAPI
+    BE_FastAPI --> OCR_Engine
+    OCR_Engine --> DB_MySQL
 
-    %% 데이터 엔지니어링 흐름 연결
-    News_API --> DE_Lanes --> Scheduler -->|주기적 적재| Pinecone_DB
+    BE_FastAPI --> DB_MySQL
+    DB_MySQL --> AI_Electra
 
-    %% 모니터링 흐름 연결
-    sLLM_vLLM -.->|추론 로그 기록| LangFuse_Dash
-    LG_Router -.->|라우팅 이력 기록| LangFuse_Dash
+    AI_Electra --> LG_Router
 
-    %% 스타일 적용
+    LG_Router -->|ZERODAY_PATTERN| Pinecone_DB
+    Pinecone_DB --> sLLM_vLLM
+
+    LG_Router -->|GENERAL_REASON| sLLM_vLLM
+
+    sLLM_vLLM --> BE_FastAPI
+    BE_FastAPI --> FE_React
+
+    %% 데이터 파이프라인
+    Raw_Data --> Cleanlab
+    Cleanlab --> S3_Storage
+    S3_Storage --> AI_Electra
+
+    News_API --> DE_Lanes
+    DE_Lanes --> Scheduler
+    Scheduler --> Pinecone_DB
+
+    %% 모니터링
+    sLLM_vLLM -.-> LangFuse_Dash
+    LG_Router -.-> LangFuse_Dash
+
+    %% 클래스 지정
     class FE_React fe;
     class BE_FastAPI,OCR_Engine be;
     class DB_MySQL,Pinecone_DB db;
     class AI_Electra,LG_Router,sLLM_vLLM ai;
-    class News_API,DE_Lanes,Scheduler de;
+    class Raw_Data,Cleanlab,S3_Storage,News_API,DE_Lanes,Scheduler de;
     class LangFuse_Dash monitor;
 ```

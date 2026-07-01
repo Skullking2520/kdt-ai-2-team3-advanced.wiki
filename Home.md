@@ -16,6 +16,7 @@
 ### 3. 🛠️ 개발 가이드
 * [코딩 컨벤션](Wiki_Convention)
 * [Git 브랜치 전략](Wiki_GitStrategy)
+* [Git 커밋 메시지 전략](Wiki_Commit)
 
 ### 4. 📚 기타
 * [자주 묻는 질문(FAQ)](Wiki_FAQ)

@@ -160,7 +160,7 @@ graph TD
     subgraph AI_Engine["Advanced Reasoning"]
         LG_Router{"LangGraph Router\n제로데이 탐지"}:::ai
         Pinecone_DB[("Pinecone\nVector 지식 베이스")]:::db
-        sLLM_vLLM["Qwen2.5-7B-Instruct\nAWS / vLLM"]:::ai
+        sLLM_vLLM["Qwen2.5-7B-Instruct\nModal / vLLM"]:::ai
     end
 
     %% Data Pipeline
